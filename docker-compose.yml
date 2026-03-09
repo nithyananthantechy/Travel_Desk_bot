@@ -1,0 +1,16 @@
+version: '3.8'
+services:
+  web-checkin:
+    build: ./web-checkin-service
+    ports:
+      - "8000:8000"
+    environment:
+      - NODE_API_URL=http://host.docker.internal:3002/api/web-checkin/webhook
+    # Allows the container to access localhost of the host machine
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  transport-search:
+    build: ./transport-search-worker
+    ports:
+      - "8001:8001"
